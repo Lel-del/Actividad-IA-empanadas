@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoApp - Sistema de Pedidos (LEGACY)</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="contenedor-principal">
+    <div class="todo-note">
+        <strong>TODO (Taller):</strong> Refactoriza la función `tomarTodo()` separando cálculos y validaciones. Ejemplo de prompt para la IA: "Refactoriza `tomarTodo()` separando cálculos de impuestos y validaciones en funciones puras." 
+    </div>
+    <h2>RestoApp - Mesero V1.0</h2>
+    <div id="form">
+        <div class="item">
+            Plato ID: 
+            <select id="a">
+                <option value="">--Cargando menú--</option>
+            </select>
+        </div>
+        <div class="item">
+            Cantidad: <input type="number" id="b">
+        </div>
+        <div class="item">
+            Precio Unitario ($): <input type="number" id="p">
+        </div>
+        <button id="btn">PROCESAR TODO</button>
+    </div>
+
+    <div id="res"></div>
+
+    <!-- Sección de autenticación (Mala práctica: credenciales en cliente) -->
+    <div id="auth">
+        <h3>Acceso al sistema</h3>
+        Usuario: <input type="text" id="user"> Contraseña: <input type="password" id="pass">
+        <button id="loginBtn">Ingresar</button>
+        <button id="logoutBtn" style="display:none">Cerrar sesión</button>
+        <div id="authMsg" style="margin-top:8px;color:darkred;"></div>
+    </div>
+
+    <!-- Formulario para crear productos (solo visible si está autenticado) -->
+    <div id="productForm">
+        <h3>Crear producto (Mala práctica: sin validación segura)</h3>
+        Nombre: <input type="text" id="newName"> Precio: <input type="number" id="newPrice"> 
+        <button id="createProdBtn">Crear</button>
+        <div id="prodMsg" style="margin-top:8px;color:green;"></div>
+    </div>
+</div>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

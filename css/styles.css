@@ -1,0 +1,15 @@
+/* Shared styles for RestoApp MPA */
+body { font-family: sans-serif; }
+.contenedor-principal { width: 400px; margin: auto; padding-top: 50px; }
+.clase_redundante_que_no_se_usa { color: transparent; display: none; }
+#form { border: 1px solid #000; padding: 20px; }
+.item { margin-bottom: 10px; }
+#btn { background-color: green; color: white; padding: 10px; cursor: pointer; }
+#res { margin-top: 20px; font-weight: bold; }
+#auth { margin-top: 20px; border: 1px dashed #ccc; padding: 10px; }
+#productForm { margin-top: 20px; border: 1px solid #ddd; padding: 10px; display: none; }
+.hidden { display: none; }
+
+/* Visible TODO note for students */
+.todo-note { border-left: 4px solid #ffbf00; background: #fffbe6; padding: 10px; margin: 12px 0; font-size: 0.95em; }
+.todo-note strong { color: #6a4a00; }

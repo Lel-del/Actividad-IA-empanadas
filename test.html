@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>RestoApp - Tests</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="contenedor-principal">
+    <h2>Automated Browser Smoke Tests</h2>
+    <div id="testResults"></div>
+  </div>
+
+  <script type="module">
+    import { calcularTotal, tomarTodo } from './js/pedidos.js';
+    const out = document.getElementById('testResults');
+
+    function assert(condition, message) {
+      const p = document.createElement('p');
+      p.textContent = (condition ? '✔ ' : '✖ ') + message;
+      p.style.color = condition ? 'green' : 'red';
+      out.appendChild(p);
+    }
+
+    // Unit test for calcularTotal
+    const result = calcularTotal(2, 50);
+    assert(result.sub === 100 && Math.abs(result.tax - 19) < 0.001 && Math.abs(result.total - 119) < 0.001, 'calcularTotal(2,50) -> sub=100, tax=19, total=119');
+
+    // Integration test for tomarTodo: create minimal DOM inputs
+    const select = document.createElement('select'); select.id = 'a';
+    const opt = document.createElement('option'); opt.value = 'p1'; opt.text = 'Test ($50)'; select.appendChild(opt);
+    document.body.appendChild(select);
+    const qty = document.createElement('input'); qty.type = 'number'; qty.id = 'b'; qty.value = '2'; document.body.appendChild(qty);
+    const price = document.createElement('input'); price.type = 'number'; price.id = 'p'; price.value = '50'; document.body.appendChild(price);
+    const res = document.createElement('div'); res.id = 'res'; document.body.appendChild(res);
+
+    const ok = tomarTodo('a','b','p','res');
+    assert(ok === true && res.textContent.includes('Subtotal: $100.00'), 'tomarTodo produces expected subtotal and returns true');
+
+    // Edge case tests
+    qty.value = '0';
+    const ok2 = tomarTodo('a','b','p','res');
+    assert(ok2 === false && res.innerHTML.includes('Cantidad inválida'), 'tomarTodo rejects zero quantity');
+
+  </script>
+</body>
+</html>

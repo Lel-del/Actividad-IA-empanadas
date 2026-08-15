@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RestoApp - Pedido</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="contenedor-principal">
+    <div class="todo-note">
+        <strong>Ejercicio:</strong> Mantener la lógica de negocio separada del DOM. Pide a la IA: "Extrae la validación de `pedido` a una función pura y añade pruebas simples." 
+    </div>
+    <h2>Crear Pedido</h2>
+    <div id="form">
+        <div class="item">
+            Plato ID:
+            <select id="a">
+                <option value="">--Cargando menú--</option>
+            </select>
+        </div>
+        <div class="item">
+            Cantidad: <input type="number" id="b">
+        </div>
+        <div class="item">
+            Precio Unitario ($): <input type="number" id="p">
+        </div>
+        <button id="btn">PROCESAR TODO</button>
+    </div>
+    <div id="res"></div>
+</div>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
